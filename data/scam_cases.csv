@@ -1,0 +1,86 @@
+report_date,city,company,scam_type,platform,victim_type,amount_lost,risk_score,reason
+2026-12-05,Pune,TechSolve Pvt Ltd,Fake Job Offers,Email,Job Seekers,15000,94,"Demanded ₹15,000 refundable laptop security deposit via UPI prior to joining and used a free @gmail.com sender address."
+2026-12-01,Mumbai,Trust Global Enterprises,Fake Job Offers,LinkedIn,Students,3500,95,Impersonated the HR team of a well-known IT company and asked for a document verification fee.
+2026-11-26,Pune,Apex Talent Recruiters,Fake Job Offers,WhatsApp,Experienced,12500,87,Demanded a refundable laptop/security deposit via UPI before joining and wrote from a free @gmail.com address.
+2026-11-24,Jaipur,DialStar Enterprises,Call Center Scams,Email,Freshers,15500,92,Advertised high-salary telecaller jobs and asked for a joining fee before sharing any joining details.
+2026-11-22,Chennai,Trust Global Enterprises,Fake Job Offers,LinkedIn,Experienced,8000,89,Demanded a refundable laptop/security deposit via UPI before joining and wrote from a free @gmail.com address.
+2026-11-18,Bangalore,Trust Global Enterprises,Fake Job Offers,Telegram,Students,42000,95,Demanded a refundable laptop/security deposit via UPI before joining and wrote from a free @gmail.com address.
+2026-11-18,Delhi,Global Data Entry,Data Entry Scams,WhatsApp,Students,4500,91,"Promised ₹45,000/month for simple copy-paste work from home with no interview, then asked ₹4,500 registration fee."
+2026-11-12,Hyderabad,InternBridge Solutions,Internship Scams,LinkedIn,Students,1000,91,Offered a certificate within 7 days after paying an enrollment fee; no real work was assigned.
+2026-11-10,Pune,Trust Global Enterprises,Fake Job Offers,Telegram,Students,6000,89,Impersonated the HR team of a well-known IT company and asked for a document verification fee.
+2026-11-06,Kolkata,SmartWork Solutions,Data Entry Scams,WhatsApp,Freshers,10000,88,"Promised high monthly pay for simple copy-paste work with no interview, then asked for a registration fee."
+2026-10-29,Bangalore,VisaPro Abroad,Visa & Abroad Scams,Email,Job Seekers,65000,96,"Offered guaranteed Canada work permit without IELTS and demanded ₹65,000 processing fee into a personal bank account."
+2026-10-27,Hyderabad,InternBridge Solutions,Internship Scams,LinkedIn,Experienced,14500,93,Promised a paid internship but required a registration fee and a paid 'mandatory' course first.
+2026-10-26,Delhi,TypeFast Online Jobs,Data Entry Scams,Email,Students,1000,95,"Asked candidates to buy a 'software kit' before sending any typing work, then stopped replying."
+2026-10-12,Pune,NextGen Hire Solutions,Fake Job Offers,LinkedIn,Students,11500,93,Sent an offer letter without any interview and asked for a background-verification payment.
+2026-10-08,Bangalore,VisaPro Abroad,Visa & Abroad Scams,Email,Job Seekers,0,64,Redirected applicants to an unofficial chat group and pushed them to share personal documents.
+2026-10-04,Delhi,TypeFast Online Jobs,Data Entry Scams,Telegram,Job Seekers,38000,85,"Promised high monthly pay for simple copy-paste work with no interview, then asked for a registration fee."
+2026-09-28,Bhubaneswar,NextGen Hire Solutions,Fake Job Offers,WhatsApp,Job Seekers,41000,84,Impersonated the HR team of a well-known IT company and asked for a document verification fee.
+2026-09-22,Bangalore,Skyline Overseas,Visa & Abroad Scams,Telegram,Experienced,30500,93,Promised an overseas job with free accommodation but asked for an advance visa-processing payment.
+2026-09-22,Bangalore,Skyline Overseas,Visa & Abroad Scams,Email,Job Seekers,0,75,Posted a too-good-to-be-true offer from a look-alike domain; flagged before any payment was made.
+2026-09-21,Delhi,HomeWork Data Hub,Data Entry Scams,LinkedIn,Job Seekers,41500,97,"Asked candidates to buy a 'software kit' before sending any typing work, then stopped replying."
+2026-09-19,Mumbai,NextGen Hire Solutions,Fake Job Offers,WhatsApp,Job Seekers,0,72,Redirected applicants to an unofficial chat group and pushed them to share personal documents.
+2026-09-15,Chennai,Trust Global Enterprises,Fake Job Offers,Telegram,Freshers,10000,91,Demanded a refundable laptop/security deposit via UPI before joining and wrote from a free @gmail.com address.
+2026-09-15,Bhopal,BrightFuture Jobs,Fake Job Offers,WhatsApp,Job Seekers,0,69,Redirected applicants to an unofficial chat group and pushed them to share personal documents.
+2026-09-13,Jaipur,InfoCall Solutions,Call Center Scams,Telegram,Job Seekers,1500,95,Offered work-from-home BPO roles and demanded a security deposit for headset and software.
+2026-09-12,Delhi,BrightFuture Jobs,Fake Job Offers,WhatsApp,Job Seekers,43000,85,Demanded a refundable laptop/security deposit via UPI before joining and wrote from a free @gmail.com address.
+2026-09-12,Hyderabad,QuickHire Jobs,Internship Scams,LinkedIn,Freshers,3000,88,"Sent bulk LinkedIn DMs offering MNC internship certificates in exchange for a ₹3,000 training kit charge."
+2026-09-09,Bangalore,Skyline Overseas,Visa & Abroad Scams,WhatsApp,Experienced,2500,85,Promised an overseas job with free accommodation but asked for an advance visa-processing payment.
+2026-09-05,Indore,HomeWork Data Hub,Data Entry Scams,WhatsApp,Job Seekers,27500,81,Guaranteed daily payouts for form filling and demanded a refundable ID-card fee on UPI.
+2026-09-01,Mumbai,NextGen Hire Solutions,Fake Job Offers,WhatsApp,Students,10500,97,Sent an offer letter without any interview and asked for a background-verification payment.
+2026-08-25,Mumbai,BrightFuture Jobs,Fake Job Offers,Email,Freshers,0,72,Collected Aadhaar/PAN copies and bank details under the pretext of 'onboarding' with no real job behind it.
+2026-08-21,Chandigarh,TechSolve Pvt Ltd,Fake Job Offers,LinkedIn,Freshers,17000,91,Impersonated the HR team of a well-known IT company and asked for a document verification fee.
+2026-08-20,Mumbai,EasyEarn Technologies,Data Entry Scams,Email,Students,1000,80,"Asked candidates to buy a 'software kit' before sending any typing work, then stopped replying."
+2026-08-19,Bangalore,TechSolve Pvt Ltd,Fake Job Offers,WhatsApp,Job Seekers,0,84,Posted a too-good-to-be-true offer from a look-alike domain; flagged before any payment was made.
+2026-08-18,Mumbai,TechSolve Pvt Ltd,Fake Job Offers,WhatsApp,Job Seekers,0,66,Redirected applicants to an unofficial chat group and pushed them to share personal documents.
+2026-08-13,Delhi,Prime Career Hub,Fake Job Offers,Telegram,Freshers,0,79,Posted a too-good-to-be-true offer from a look-alike domain; flagged before any payment was made.
+2026-08-09,Surat,CareerLaunch Interns,Internship Scams,Email,Students,34000,86,Promised a paid internship but required a registration fee and a paid 'mandatory' course first.
+2026-08-09,Delhi,SmartWork Solutions,Data Entry Scams,Telegram,Job Seekers,11500,80,"Promised high monthly pay for simple copy-paste work with no interview, then asked for a registration fee."
+2026-08-09,Bangalore,VoiceLine BPO Services,Call Center Scams,Telegram,Job Seekers,23000,89,Offered work-from-home BPO roles and demanded a security deposit for headset and software.
+2026-08-07,Kolkata,EuroJobs Global,Visa & Abroad Scams,Email,Job Seekers,0,62,Collected Aadhaar/PAN copies and bank details under the pretext of 'onboarding' with no real job behind it.
+2026-08-05,Jaipur,InfoCall Solutions,Call Center Scams,Telegram,Job Seekers,2500,85,"Redirected applicants to a Telegram channel and requested ₹2,500 for ID card & portal activation."
+2026-08-04,Lucknow,Trust Global Enterprises,Fake Job Offers,Email,Students,32000,90,Impersonated the HR team of a well-known IT company and asked for a document verification fee.
+2026-07-26,Mumbai,NextGen Hire Solutions,Fake Job Offers,LinkedIn,Job Seekers,0,84,Redirected applicants to an unofficial chat group and pushed them to share personal documents.
+2026-07-22,Mumbai,Apex Talent Recruiters,Fake Job Offers,WhatsApp,Experienced,12000,92,"Impersonated a well-known IT company HR and demanded ₹12,000 document verification fee."
+2026-07-20,Hyderabad,Apex Talent Recruiters,Fake Job Offers,WhatsApp,Job Seekers,0,76,Collected Aadhaar/PAN copies and bank details under the pretext of 'onboarding' with no real job behind it.
+2026-07-20,Delhi,SmartWork Solutions,Data Entry Scams,WhatsApp,Students,0,62,Redirected applicants to an unofficial chat group and pushed them to share personal documents.
+2026-07-16,Delhi,Apex Talent Recruiters,Fake Job Offers,WhatsApp,Job Seekers,5500,92,Sent an offer letter without any interview and asked for a background-verification payment.
+2026-07-12,Pune,Trust Global Enterprises,Fake Job Offers,WhatsApp,Job Seekers,0,78,Posted a too-good-to-be-true offer from a look-alike domain; flagged before any payment was made.
+2026-07-11,Bangalore,EuroJobs Global,Visa & Abroad Scams,LinkedIn,Freshers,36000,95,Promised an overseas job with free accommodation but asked for an advance visa-processing payment.
+2026-07-05,Mumbai,TechSolve Pvt Ltd,Fake Job Offers,WhatsApp,Job Seekers,18000,84,Sent an offer letter without any interview and asked for a background-verification payment.
+2026-07-01,Mysore,SmartWork Solutions,Data Entry Scams,LinkedIn,Students,0,78,Posted a too-good-to-be-true offer from a look-alike domain; flagged before any payment was made.
+2026-06-27,Patna,NextGen Hire Solutions,Fake Job Offers,Email,Freshers,6500,81,Sent an offer letter without any interview and asked for a background-verification payment.
+2026-06-21,Pune,Prime Career Hub,Fake Job Offers,Email,Students,21000,97,Sent an offer letter without any interview and asked for a background-verification payment.
+2026-06-18,Mumbai,Prime Career Hub,Fake Job Offers,Telegram,Job Seekers,11500,93,Impersonated the HR team of a well-known IT company and asked for a document verification fee.
+2026-06-17,Pune,GulfWorks Recruiters,Visa & Abroad Scams,LinkedIn,Job Seekers,33500,89,Offered a guaranteed work permit without any language test and demanded a processing fee into a personal account.
+2026-06-14,Bangalore,Skyline Overseas,Visa & Abroad Scams,WhatsApp,Job Seekers,1000,85,Offered a guaranteed work permit without any language test and demanded a processing fee into a personal account.
+2026-06-11,Chennai,HomeWork Data Hub,Data Entry Scams,LinkedIn,Students,6000,95,"Asked candidates to buy a 'software kit' before sending any typing work, then stopped replying."
+2026-06-08,Pune,Prime Career Hub,Fake Job Offers,Email,Experienced,21000,87,Demanded a refundable laptop/security deposit via UPI before joining and wrote from a free @gmail.com address.
+2026-06-06,Visakhapatnam,Trust Global Enterprises,Fake Job Offers,WhatsApp,Job Seekers,9500,88,Demanded a refundable laptop/security deposit via UPI before joining and wrote from a free @gmail.com address.
+2026-06-06,Noida,CareerLaunch Interns,Internship Scams,LinkedIn,Job Seekers,0,67,Redirected applicants to an unofficial chat group and pushed them to share personal documents.
+2026-06-01,Ahmedabad,TechSolve Pvt Ltd,Fake Job Offers,LinkedIn,Freshers,33000,83,Demanded a refundable laptop/security deposit via UPI before joining and wrote from a free @gmail.com address.
+2026-06-01,Hyderabad,CareerLaunch Interns,Internship Scams,LinkedIn,Experienced,4500,93,Promised a paid internship but required a registration fee and a paid 'mandatory' course first.
+2026-05-28,Mumbai,Trust Global Enterprises,Fake Job Offers,WhatsApp,Job Seekers,18000,90,Impersonated the HR team of a well-known IT company and asked for a document verification fee.
+2026-05-28,Hyderabad,TopMNC Internship Hub,Internship Scams,WhatsApp,Freshers,17000,88,Sent bulk DMs offering MNC internship certificates in exchange for a training-kit charge.
+2026-05-25,Mumbai,TechSolve Pvt Ltd,Fake Job Offers,Email,Freshers,0,71,Redirected applicants to an unofficial chat group and pushed them to share personal documents.
+2026-05-17,Coimbatore,ConnectNow Telecalling,Call Center Scams,Email,Job Seekers,0,79,Collected Aadhaar/PAN copies and bank details under the pretext of 'onboarding' with no real job behind it.
+2026-05-11,Bangalore,NextGen Hire Solutions,Fake Job Offers,Email,Students,0,67,Collected Aadhaar/PAN copies and bank details under the pretext of 'onboarding' with no real job behind it.
+2026-05-11,Jaipur,VoiceLine BPO Services,Call Center Scams,LinkedIn,Experienced,38000,82,Redirected applicants to a Telegram channel and requested money for ID card and portal activation.
+2026-05-07,Hyderabad,TopMNC Internship Hub,Internship Scams,WhatsApp,Experienced,0,75,Posted a too-good-to-be-true offer from a look-alike domain; flagged before any payment was made.
+2026-05-05,Delhi,HomeWork Data Hub,Data Entry Scams,Email,Job Seekers,22500,83,"Asked candidates to buy a 'software kit' before sending any typing work, then stopped replying."
+2026-04-22,Delhi,EasyEarn Technologies,Data Entry Scams,Telegram,Students,39500,89,"Promised high monthly pay for simple copy-paste work with no interview, then asked for a registration fee."
+2026-04-18,Delhi,EasyEarn Technologies,Data Entry Scams,Telegram,Job Seekers,26000,85,"Promised high monthly pay for simple copy-paste work with no interview, then asked for a registration fee."
+2026-04-14,Kochi,TechSolve Pvt Ltd,Fake Job Offers,WhatsApp,Job Seekers,29500,97,Demanded a refundable laptop/security deposit via UPI before joining and wrote from a free @gmail.com address.
+2026-04-02,Gurgaon,VisaPro Abroad,Visa & Abroad Scams,WhatsApp,Freshers,36000,85,Shared a fake embassy appointment letter and demanded money to 'fast-track' the visa.
+2026-03-28,Hyderabad,InternBridge Solutions,Internship Scams,Telegram,Students,26000,92,Promised a paid internship but required a registration fee and a paid 'mandatory' course first.
+2026-03-18,Jaipur,Maple Leaf Consultancy,Visa & Abroad Scams,Telegram,Job Seekers,33000,84,Promised an overseas job with free accommodation but asked for an advance visa-processing payment.
+2026-03-13,Mumbai,SmartWork Solutions,Data Entry Scams,WhatsApp,Job Seekers,26000,97,"Asked candidates to buy a 'software kit' before sending any typing work, then stopped replying."
+2026-03-11,Bangalore,Skyline Overseas,Visa & Abroad Scams,Email,Students,0,84,Posted a too-good-to-be-true offer from a look-alike domain; flagged before any payment was made.
+2026-02-19,Delhi,SmartWork Solutions,Data Entry Scams,WhatsApp,Job Seekers,40500,90,"Promised high monthly pay for simple copy-paste work with no interview, then asked for a registration fee."
+2026-02-12,Hyderabad,CareerLaunch Interns,Internship Scams,WhatsApp,Students,28000,84,Offered a certificate within 7 days after paying an enrollment fee; no real work was assigned.
+2026-02-11,Delhi,TypeFast Online Jobs,Data Entry Scams,Telegram,Students,1000,83,Guaranteed daily payouts for form filling and demanded a refundable ID-card fee on UPI.
+2026-02-10,Mumbai,VoiceLine BPO Services,Call Center Scams,WhatsApp,Freshers,24500,97,Redirected applicants to a Telegram channel and requested money for ID card and portal activation.
+2026-02-08,Delhi,BrightFuture Jobs,Fake Job Offers,Telegram,Experienced,4000,96,Demanded a refundable laptop/security deposit via UPI before joining and wrote from a free @gmail.com address.
+2026-02-02,Chennai,TechSolve Pvt Ltd,Fake Job Offers,WhatsApp,Job Seekers,6000,96,Impersonated the HR team of a well-known IT company and asked for a document verification fee.
+2026-01-16,Delhi,EasyEarn Technologies,Data Entry Scams,Email,Students,26000,80,"Asked candidates to buy a 'software kit' before sending any typing work, then stopped replying."
+2026-01-14,Nagpur,InfoCall Solutions,Call Center Scams,Telegram,Job Seekers,34500,85,Offered work-from-home BPO roles and demanded a security deposit for headset and software.

@@ -1,0 +1,70 @@
+    body {
+      background: linear-gradient(180deg, #EFF6FF 0%, #F8FAFC 38%, #EEF4FF 100%);
+      min-height: 100vh;
+      color: #0F172A;
+    }
+
+    /* Deep Dark-Blue Top Header Banner */
+    .dark-blue-header {
+      background: linear-gradient(125deg, #071330 0%, #0F296B 52%, #1E40AF 100%);
+      border-bottom: 3px solid #2563EB;
+      box-shadow: 0 10px 28px -8px rgba(7, 19, 48, 0.35);
+    }
+
+    /* Crisp Pure White Elevated Surface Cards */
+    .white-surface-card {
+      background: #FFFFFF;
+      border: 1px solid #DBEAFE;
+      box-shadow: 0 10px 25px -8px rgba(15, 23, 42, 0.06), 0 4px 10px -4px rgba(37, 99, 235, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .white-surface-card:hover {
+      border-color: #93C5FD;
+      box-shadow: 0 16px 32px -10px rgba(29, 78, 216, 0.12), 0 4px 12px -4px rgba(15, 23, 42, 0.06);
+    }
+
+    /* Clean Light-Blue Tinted Card Sub-Header */
+    .card-header-strip {
+      background: linear-gradient(90deg, #F8FAFC 0%, #EFF6FF 100%);
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    /* Deep Royal Blue Table Header */
+    .table-header-royal {
+      background: linear-gradient(90deg, #071330 0%, #1E3A8A 60%, #1D4ED8 100%);
+    }
+
+    /* Pulse animation for India city pins */
+    @keyframes cityPinPulse {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      70% { transform: scale(2.05); opacity: 0; }
+      100% { transform: scale(2.05); opacity: 0; }
+    }
+    .pulse-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: cityPinPulse 2.4s infinite ease-out;
+    }
+
+    /* Smooth radial gauge animation */
+    #gaugeProgressCircle {
+      transition: stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.4s ease;
+    }
+
+    /* Clean scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #93C5FD;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2563EB;
+    }
+  

@@ -1,0 +1,14 @@
+# Render "Blueprint": Render reads this file and sets the website up automatically.
+services:
+  - type: web
+    name: scam-job-analysis
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python train_model.py
+    startCommand: gunicorn app:app --workers 1 --threads 4 --timeout 120 --bind 0.0.0.0:$PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: FLASK_DEBUG
+        value: "0"

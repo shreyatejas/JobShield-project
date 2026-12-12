@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scam Job Analysis — AI Fraud Detection &amp; India Scam Dashboard</title>
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif']
+          },
+          colors: {
+            navy: {
+              950: '#071330',
+              900: '#0F172A',
+              800: '#1E293B',
+              700: '#1E3A8A'
+            },
+            royal: {
+              800: '#1E40AF',
+              700: '#1D4ED8',
+              600: '#2563EB',
+              500: '#3B82F6',
+              100: '#DBEAFE',
+              50: '#EFF6FF'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Plotly.js for Interactive Analytics Charts -->
+  <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+
+  <!-- Tesseract.js for Client-Side Screenshot OCR -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+  <!-- PDF.js for Client-Side PDF Offer Letter Extraction -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body class="text-slate-900 flex flex-col font-sans antialiased">
+
+  <!-- ======================================================================= -->
+  <!-- TOP DEEP DARK-BLUE HEADER & NAVIGATION                                  -->
+  <!-- ======================================================================= -->
+  <header class="dark-blue-header text-white sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
+        <!-- Brand Emblem & Title -->
+        <div class="flex items-center gap-3.5">
+          <div class="relative w-12 h-12 rounded-2xl bg-white/10 border border-sky-300/35 shadow-inner flex items-center justify-center flex-shrink-0">
+            <i class="fa-solid fa-briefcase text-white text-xl"></i>
+            <span class="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-sky-400 text-navy-950 flex items-center justify-center text-xs font-extrabold shadow-md border-2 border-navy-950">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </span>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="font-display text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-white">
+                Scam Job Analysis
+              </h1>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/15 text-sky-200 border border-sky-300/30">
+                <i class="fa-solid fa-shield-halved text-[10px] text-sky-300"></i> AI Fraud Intelligence
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-blue-100/90 mt-0.5">
+              Detect fake job offers from text, screenshots &amp; PDFs and explore India-wide scam insights
+            </p>
+          </div>
+        </div>
+
+        <!-- Clean Pill Navigation Tabs -->
+        <nav class="flex flex-wrap items-center gap-1.5 bg-navy-950/60 p-1.5 rounded-2xl border border-white/15">
+          <button id="tabBtnDashboard" onclick="switchTab('dashboard')"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 bg-white text-navy-950 shadow-sm cursor-pointer">
+            <i class="fa-solid fa-chart-pie text-royal-700"></i>
+            <span>Fraud Analytics Dashboard</span>
+            <span id="navCaseBadge" class="px-2 py-0.5 rounded-full text-[11px] bg-royal-100 text-royal-800 font-extrabold">85</span>
+          </button>
+
+          <button id="tabBtnDetector" onclick="switchTab('detector')"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 text-blue-100 hover:bg-white/10 hover:text-white cursor-pointer">
+            <i class="fa-solid fa-magnifying-glass-chart text-sky-300"></i>
+            <span>AI Job Scam Detector</span>
+          </button>
+
+          <button id="tabBtnStack" onclick="switchTab('stack')"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 text-blue-100 hover:bg-white/10 hover:text-white cursor-pointer">
+            <i class="fa-solid fa-code text-sky-300"></i>
+            <span>Tech Stack &amp; Flask</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- MAIN CONTENT CONTAINER                                                  -->
+  <!-- ======================================================================= -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: BALANCED DARK BLUE + CRISP WHITE DASHBOARD (DEFAULT)          -->
+    <!-- ===================================================================== -->
+    <section id="viewDashboard" class="space-y-5">
+
+      <!-- Plain-English Key Fraud Takeaway Banner (Crisp White + Deep Blue Accent) -->
+      <div class="white-surface-card rounded-2xl p-4 sm:px-5 flex flex-col md:flex-row md:items-center md:justify-between gap-3.5 border-l-4 border-l-royal-700">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-royal-50 text-royal-700 border border-royal-100 flex items-center justify-center flex-shrink-0 mt-0.5 sm:mt-0">
+            <i class="fa-solid fa-lightbulb text-lg"></i>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-royal-700">Key Fraud Takeaway</span>
+              <span id="activeFilterBadge" class="hidden inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-navy-950 text-white">
+                <i class="fa-solid fa-filter text-[10px] text-sky-300"></i>
+                <span id="activeFilterLabel">City: Delhi</span>
+                <button onclick="clearDashboardFilter()" class="ml-1 hover:text-sky-300 cursor-pointer" title="Clear filter">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </span>
+            </div>
+            <p id="keyTakeawayText" class="text-xs sm:text-sm text-slate-700 mt-0.5 font-medium">
+              <strong class="text-navy-950"><span id="tkPaymentPct">76</span>% of fake job scams</strong> ask victims for upfront fees via UPI or bank transfer.
+              <strong class="text-royal-700"><span id="tkTopPlatform">WhatsApp</span></strong> is the #1 channel used by fraudsters, heavily targeting <strong class="text-navy-950">Students &amp; Job Seekers (<span id="tkVictimPct">70</span>%)</strong>.
+            </p>
+          </div>
+        </div>
+
+        <button onclick="switchTab('detector')"
+          class="w-full md:w-auto px-4 py-2.5 rounded-xl bg-navy-950 hover:bg-royal-800 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center justify-center gap-2 flex-shrink-0 cursor-pointer">
+          <i class="fa-solid fa-shield-halved text-sky-300"></i>
+          <span>Check a Job Offer Now</span>
+        </button>
+      </div>
+
+      <!-- 4 CRISP WHITE KPI SUMMARY CARDS -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- KPI 1: Total Cases -->
+        <div class="white-surface-card rounded-2xl p-4 sm:p-5 relative overflow-hidden">
+          <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-navy-950 to-royal-600"></div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Cases</span>
+            <div class="w-10 h-10 rounded-xl bg-royal-50 text-royal-700 border border-royal-100 flex items-center justify-center">
+              <i class="fa-solid fa-file-shield text-lg"></i>
+            </div>
+          </div>
+          <div class="mt-3 flex items-baseline gap-2.5">
+            <span id="kpiTotalCases" class="font-display text-3xl font-extrabold text-navy-950">85</span>
+            <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+              Verified Reports
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 mt-1.5">Fake offers &amp; messages analyzed</p>
+        </div>
+
+        <!-- KPI 2: Cities Covered -->
+        <div class="white-surface-card rounded-2xl p-4 sm:p-5 relative overflow-hidden">
+          <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-royal-700 to-sky-500"></div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Cities Covered</span>
+            <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 border border-sky-200 flex items-center justify-center">
+              <i class="fa-solid fa-location-dot text-lg"></i>
+            </div>
+          </div>
+          <div class="mt-3 flex items-baseline gap-2.5">
+            <span id="kpiCitiesCovered" class="font-display text-3xl font-extrabold text-navy-950">–</span>
+            <span class="text-xs font-bold text-royal-700 bg-royal-50 px-2.5 py-0.5 rounded-full border border-royal-200">
+              Across India
+            </span>
+          </div>
+          <p id="kpiTopHubs" class="text-xs text-slate-500 mt-1.5">Top hubs: –</p>
+        </div>
+
+        <!-- KPI 3: Total Amount Lost (INR) -->
+        <div class="white-surface-card rounded-2xl p-4 sm:p-5 relative overflow-hidden">
+          <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-amber-500 to-orange-500"></div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Amount Lost (INR)</span>
+            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 border border-amber-200 flex items-center justify-center">
+              <i class="fa-solid fa-indian-rupee-sign text-lg"></i>
+            </div>
+          </div>
+          <div class="mt-3 flex items-baseline gap-2">
+            <span id="kpiAmountLost" class="font-display text-2xl sm:text-3xl font-extrabold text-navy-950">₹12,75,000</span>
+          </div>
+          <p class="text-xs text-slate-500 mt-1.5">Reported losses from fake fees &amp; deposits</p>
+        </div>
+
+        <!-- KPI 4: Payment Requested -->
+        <div class="white-surface-card rounded-2xl p-4 sm:p-5 relative overflow-hidden">
+          <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-rose-600 to-red-500"></div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Payment Requested</span>
+            <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 flex items-center justify-center">
+              <i class="fa-solid fa-hand-holding-dollar text-lg"></i>
+            </div>
+          </div>
+          <div class="mt-3 flex items-baseline gap-2.5">
+            <span id="kpiPaymentCount" class="font-display text-3xl font-extrabold text-navy-950">65</span>
+            <span class="text-xs font-semibold text-slate-500">Cases</span>
+            <span id="kpiPaymentPct" class="ml-auto text-sm font-extrabold text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-full border border-rose-200">
+              76%
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 mt-1.5">Biggest red flag: upfront fee demanded</p>
+        </div>
+      </div>
+
+      <!-- MAIN 12-COLUMN ANALYTICS GRID -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+        <!-- LEFT COLUMN (4 Cols): Top Scam Types + Victim Type Breakdown -->
+        <div class="lg:col-span-4 flex flex-col gap-5">
+          <!-- Card: Top Scam Types -->
+          <div class="white-surface-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="card-header-strip px-4 py-3 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-1.5 h-5 rounded-full bg-royal-700"></span>
+                <div>
+                  <h3 class="font-display text-sm font-extrabold text-navy-950">Top Scam Types</h3>
+                  <p class="text-[11px] text-slate-500">Most common fake job categories</p>
+                </div>
+              </div>
+              <span class="w-8 h-8 rounded-lg bg-royal-50 text-royal-700 flex items-center justify-center border border-royal-100">
+                <i class="fa-solid fa-ranking-star text-xs"></i>
+              </span>
+            </div>
+            <div class="p-3 bg-white">
+              <div id="chartTopScamTypes" class="w-full h-60"></div>
+            </div>
+          </div>
+
+          <!-- Card: Victim Type Breakdown -->
+          <div class="white-surface-card rounded-2xl overflow-hidden flex flex-col flex-1">
+            <div class="card-header-strip px-4 py-3 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-1.5 h-5 rounded-full bg-royal-700"></span>
+                <div>
+                  <h3 class="font-display text-sm font-extrabold text-navy-950">Victim Type Breakdown</h3>
+                  <p class="text-[11px] text-slate-500">Who gets targeted most often</p>
+                </div>
+              </div>
+              <span class="w-8 h-8 rounded-lg bg-royal-50 text-royal-700 flex items-center justify-center border border-royal-100">
+                <i class="fa-solid fa-users text-xs"></i>
+              </span>
+            </div>
+            <div class="p-3 bg-white flex-1 flex flex-col justify-center">
+              <div id="chartVictimBreakdown" class="w-full h-60"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CENTER COLUMN (4 Cols): EXACT VECTOR INDIA MAP ON CRISP WHITE PANEL -->
+        <div class="lg:col-span-4 flex flex-col gap-5">
+          <div class="white-surface-card rounded-2xl overflow-hidden flex flex-col h-full">
+            <div class="card-header-strip px-4 py-3 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-1.5 h-5 rounded-full bg-navy-950"></span>
+                <div>
+                  <h3 class="font-display text-sm font-extrabold text-navy-950">Scam Cases by Location</h3>
+                  <p class="text-[11px] text-slate-500">Earth view with India highlighted · click a pin to filter</p>
+                </div>
+              </div>
+              <button id="resetMapBtn" onclick="clearDashboardFilter()"
+                class="hidden px-2.5 py-1 rounded-lg text-[11px] font-bold bg-navy-950 text-white hover:bg-royal-700 transition cursor-pointer">
+                Show All
+              </button>
+            </div>
+
+            <div class="relative p-3.5 bg-white flex-1 flex flex-col items-center justify-between">
+              <!-- Top Cities Pill -->
+              <div class="w-full flex flex-wrap items-center justify-between gap-1.5 mb-1">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-navy-950 bg-royal-50 px-2.5 py-1 rounded-lg border border-royal-200">
+                  <i class="fa-solid fa-fire text-rose-500"></i>
+                  Top Cities: Delhi, Mumbai, Bangalore
+                </span>
+                <button id="globeZoomBtn" onclick="toggleGlobeZoom()" class="text-[11px] font-bold text-royal-700 bg-white hover:bg-royal-50 px-2.5 py-1 rounded-lg border border-royal-200 transition cursor-pointer"><i class="fa-solid fa-magnifying-glass-plus"></i> Zoom to India</button>
+              </div>
+
+              <!-- Exact Vector SVG India Map Container -->
+              <div id="indiaMapWrapper" class="relative w-full h-[355px] flex items-center justify-center my-auto rounded-2xl overflow-hidden bg-[#030816]">
+                <div id="indiaMapCanvas" class="w-full h-full flex items-center justify-center"></div>
+
+                <!-- Floating Tooltip on Hover -->
+                <div id="mapTooltip"
+                  class="hidden pointer-events-none absolute z-20 bg-navy-950 text-white px-3.5 py-2.5 rounded-xl shadow-xl border border-sky-400/50 text-xs max-w-[210px]">
+                  <div id="tooltipCityName" class="font-extrabold text-sky-300">Delhi</div>
+                  <div id="tooltipCaseCount" class="font-bold text-white mt-0.5">18 Reported Cases</div>
+                  <div id="tooltipTopScam" class="text-[11px] text-blue-100 mt-0.5">Top: Data Entry Scams</div>
+                  <div class="text-[10px] text-amber-300 mt-1 font-semibold">Click pin to filter dashboard</div>
+                </div>
+              </div>
+
+              <!-- Quick City Filter Pills -->
+              <div class="w-full flex flex-wrap items-center justify-center gap-1.5 mt-2 pt-2.5 border-t border-slate-100">
+                <button onclick="filterByCity('Delhi')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-navy-950 hover:text-white text-slate-700 border border-slate-200 transition cursor-pointer">Delhi</button>
+                <button onclick="filterByCity('Mumbai')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-navy-950 hover:text-white text-slate-700 border border-slate-200 transition cursor-pointer">Mumbai</button>
+                <button onclick="filterByCity('Bangalore')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-navy-950 hover:text-white text-slate-700 border border-slate-200 transition cursor-pointer">Bangalore</button>
+                <button onclick="filterByCity('Pune')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-navy-950 hover:text-white text-slate-700 border border-slate-200 transition cursor-pointer">Pune</button>
+                <button onclick="filterByCity('Hyderabad')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-navy-950 hover:text-white text-slate-700 border border-slate-200 transition cursor-pointer">Hyderabad</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN (4 Cols): Common Platforms Used + Monthly Trend of Cases -->
+        <div class="lg:col-span-4 flex flex-col gap-5">
+          <!-- Card: Common Platforms Used -->
+          <div class="white-surface-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="card-header-strip px-4 py-3 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-1.5 h-5 rounded-full bg-royal-700"></span>
+                <div>
+                  <h3 class="font-display text-sm font-extrabold text-navy-950">Common Platforms Used</h3>
+                  <p class="text-[11px] text-slate-500">Where scammers contact victims</p>
+                </div>
+              </div>
+              <span class="w-8 h-8 rounded-lg bg-royal-50 text-royal-700 flex items-center justify-center border border-royal-100">
+                <i class="fa-solid fa-comments text-xs"></i>
+              </span>
+            </div>
+            <div class="p-3 bg-white">
+              <div id="chartPlatformsUsed" class="w-full h-52"></div>
+            </div>
+          </div>
+
+          <!-- Card: Monthly Trend of Cases vs Common Fraud Indicators -->
+          <div class="white-surface-card rounded-2xl overflow-hidden flex flex-col flex-1">
+            <div class="card-header-strip px-4 py-3 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-1.5 h-5 rounded-full bg-royal-700"></span>
+                <div>
+                  <h3 id="trendCardTitle" class="font-display text-sm font-extrabold text-navy-950">Monthly Trend of Cases</h3>
+                  <p id="trendCardSubtitle" class="text-[11px] text-slate-500">Fraud reports received per month</p>
+                </div>
+              </div>
+              <div class="flex items-center bg-slate-200/80 p-0.5 rounded-xl text-[11px] font-bold">
+                <button id="btnViewTrend" onclick="toggleRightCardMode('trend')" class="px-2.5 py-1 rounded-lg bg-navy-950 text-white shadow-2xs cursor-pointer">Trend</button>
+                <button id="btnViewPatterns" onclick="toggleRightCardMode('patterns')" class="px-2.5 py-1 rounded-lg text-slate-700 hover:text-navy-950 cursor-pointer">Indicators</button>
+              </div>
+            </div>
+
+            <div id="monthlyTrendPanel" class="p-3 bg-white flex-1 flex items-center justify-center">
+              <div id="chartMonthlyTrend" class="w-full h-56"></div>
+            </div>
+
+            <!-- Plain-English "Common Fraud Indicators" Panel -->
+            <div id="fraudPatternsPanel" class="hidden p-4 bg-white flex-1 flex flex-col justify-center space-y-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+                <div class="flex items-center justify-between font-bold text-rose-900">
+                  <span>1. Upfront Registration / Kit Fee</span>
+                  <span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px]">38% of scams</span>
+                </div>
+                <p class="text-[11px] text-rose-800 mt-1">Genuine employers never ask candidates to pay for laptops, ID cards, or training before hiring.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-royal-50 border border-royal-200">
+                <div class="flex items-center justify-between font-bold text-navy-950">
+                  <span>2. Free Gmail/Yahoo HR Addresses</span>
+                  <span class="px-2 py-0.5 rounded-full bg-royal-700 text-white text-[10px]">29% of scams</span>
+                </div>
+                <p class="text-[11px] text-slate-700 mt-1">Scammers impersonate MNCs using free email accounts and quickly shift chats to WhatsApp/Telegram.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+                <div class="flex items-center justify-between font-bold text-amber-900">
+                  <span>3. High Pay with Zero Interview</span>
+                  <span class="px-2 py-0.5 rounded-full bg-amber-600 text-white text-[10px]">33% of scams</span>
+                </div>
+                <p class="text-[11px] text-amber-800 mt-1">Promises ₹40,000+/month for simple typing or form-filling with instant offer letters.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FULL-WIDTH RECENT SCAM CASES TABLE ON CRISP WHITE SURFACE -->
+      <div class="white-surface-card rounded-2xl overflow-hidden">
+        <div class="card-header-strip px-5 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-1.5 h-6 rounded-full bg-navy-950"></span>
+            <div>
+              <h3 class="font-display text-base font-extrabold text-navy-950">Recent Scam Cases</h3>
+              <p class="text-xs text-slate-500">Flagged companies, affected cities, and click any row to inspect why it was flagged</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <div class="relative w-full sm:w-64">
+              <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+              <input id="caseSearchInput" type="text" oninput="renderRecentCasesTable()"
+                placeholder="Search company, city, or scam..."
+                class="w-full pl-8 pr-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-royal-600" />
+            </div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto bg-white">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="table-header-royal text-white text-xs font-bold uppercase tracking-wider">
+                <th class="py-3 px-4">Date</th>
+                <th class="py-3 px-4">City / State</th>
+                <th class="py-3 px-4">Company Name</th>
+                <th class="py-3 px-4">Scam Type</th>
+                <th class="py-3 px-4">Platform</th>
+                <th class="py-3 px-4 text-center">Risk Score</th>
+                <th class="py-3 px-4 text-right">Explanation</th>
+              </tr>
+            </thead>
+            <tbody id="recentCasesTableBody" class="text-xs sm:text-sm divide-y divide-slate-200 text-slate-800">
+              <!-- Populated dynamically via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: ZERO-METADATA AI JOB SCAM DETECTOR (CRISP WHITE CARDS)        -->
+    <!-- ===================================================================== -->
+    <section id="viewDetector" class="hidden space-y-6">
+
+      <!-- Friendly Step-by-Step Banner -->
+      <div class="white-surface-card rounded-2xl p-4 sm:px-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-l-4 border-l-royal-700">
+        <div>
+          <h2 class="font-display text-lg sm:text-xl font-extrabold text-navy-950">
+            AI Job Scam Detector — Check If a Job Offer Is Real or Fake
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+            Paste a job message, email, or LinkedIn DM, upload a screenshot, or attach a PDF offer letter. Our AI automatically extracts details and calculates the Fraud Risk Score.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-bold text-royal-800 bg-royal-50 px-3.5 py-2 rounded-xl border border-royal-200 flex-shrink-0">
+          <i class="fa-solid fa-wand-magic-sparkles text-royal-600"></i>
+          <span>Zero manual form filling required</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- LEFT: WHITE INPUT CARD (TEXT / SCREENSHOT OCR / PDF) -->
+        <div class="lg:col-span-6 white-surface-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <!-- Input Mode Selector Tabs -->
+            <div class="grid grid-cols-3 gap-2 bg-slate-100 p-1.5 rounded-2xl border border-slate-200">
+              <button id="modeBtnText" onclick="switchInputMode('text')"
+                class="py-2.5 px-2 rounded-xl text-xs font-bold bg-navy-950 text-white shadow-sm flex items-center justify-center gap-1.5 transition cursor-pointer">
+                <i class="fa-solid fa-align-left"></i>
+                <span>Paste Message / Email</span>
+              </button>
+              <button id="modeBtnImage" onclick="switchInputMode('image')"
+                class="py-2.5 px-2 rounded-xl text-xs font-bold text-slate-700 hover:text-navy-950 flex items-center justify-center gap-1.5 transition cursor-pointer">
+                <i class="fa-solid fa-image text-royal-600"></i>
+                <span>Upload Screenshot</span>
+              </button>
+              <button id="modeBtnPdf" onclick="switchInputMode('pdf')"
+                class="py-2.5 px-2 rounded-xl text-xs font-bold text-slate-700 hover:text-navy-950 flex items-center justify-center gap-1.5 transition cursor-pointer">
+                <i class="fa-solid fa-file-pdf text-rose-600"></i>
+                <span>Upload PDF</span>
+              </button>
+            </div>
+
+            <!-- MODE A: TEXT / EMAIL / LINKEDIN MESSAGE -->
+            <div id="inputPanelText" class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label for="jobTextInput" class="text-xs font-bold text-slate-700">
+                  Paste WhatsApp message, Email, or LinkedIn DM:
+                </label>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" onclick="loadSample('whatsapp')"
+                    class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition cursor-pointer">
+                    Test WhatsApp Scam
+                  </button>
+                  <button type="button" onclick="loadSample('email')"
+                    class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition cursor-pointer">
+                    Test Fake Offer PDF Text
+                  </button>
+                  <button type="button" onclick="loadSample('legit')"
+                    class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition cursor-pointer">
+                    Test Legitimate Job
+                  </button>
+                </div>
+              </div>
+
+              <textarea id="jobTextInput" rows="9"
+                placeholder="Paste the complete job message, LinkedIn recruiter chat, or email offer here..."
+                class="w-full rounded-2xl border border-slate-300 bg-slate-50/70 p-4 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:border-royal-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-royal-500/20 transition leading-relaxed"></textarea>
+            </div>
+
+            <!-- MODE B: SCREENSHOT / IMAGE UPLOAD (TESSERACT.JS OCR) -->
+            <div id="inputPanelImage" class="hidden space-y-3">
+              <label class="block text-xs font-bold text-slate-700">
+                Upload a screenshot of a WhatsApp chat, LinkedIn message, or job poster:
+              </label>
+              <div id="imageDropZone" onclick="document.getElementById('imageFileInput').click()"
+                class="border-2 border-dashed border-royal-300 hover:border-royal-600 bg-royal-50/50 hover:bg-royal-50 rounded-2xl p-6 text-center cursor-pointer transition">
+                <input id="imageFileInput" type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event)" />
+                <div class="w-12 h-12 rounded-2xl bg-white text-royal-700 shadow-xs border border-royal-200 flex items-center justify-center mx-auto mb-2.5">
+                  <i class="fa-solid fa-cloud-arrow-up text-xl"></i>
+                </div>
+                <p class="text-xs sm:text-sm font-bold text-navy-950">Click to select screenshot (PNG, JPG, WEBP)</p>
+                <p class="text-[11px] text-slate-500 mt-1">Tesseract.js OCR will automatically read the text inside your image</p>
+              </div>
+
+              <!-- Image Preview & OCR Status -->
+              <div id="imagePreviewContainer" class="hidden space-y-2.5">
+                <div class="relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100 max-h-48 flex items-center justify-center">
+                  <img id="uploadedImagePreview" alt="Uploaded screenshot preview" class="max-h-48 w-auto object-contain" />
+                </div>
+                <div id="ocrStatusBanner" class="flex items-center gap-2 text-xs font-semibold text-royal-800 bg-royal-50 px-3 py-2 rounded-xl border border-royal-200">
+                  <i class="fa-solid fa-spinner fa-spin text-royal-600"></i>
+                  <span id="ocrStatusText">Extracting text from screenshot...</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- MODE C: PDF OFFER LETTER UPLOAD (PDF.JS) -->
+            <div id="inputPanelPdf" class="hidden space-y-3">
+              <label class="block text-xs font-bold text-slate-700">
+                Upload a PDF Offer Letter or Job Brochure:
+              </label>
+              <div onclick="document.getElementById('pdfFileInput').click()"
+                class="border-2 border-dashed border-royal-300 hover:border-royal-600 bg-royal-50/50 hover:bg-royal-50 rounded-2xl p-6 text-center cursor-pointer transition">
+                <input id="pdfFileInput" type="file" accept="application/pdf" class="hidden" onchange="handlePdfUpload(event)" />
+                <div class="w-12 h-12 rounded-2xl bg-white text-rose-600 shadow-xs border border-rose-200 flex items-center justify-center mx-auto mb-2.5">
+                  <i class="fa-solid fa-file-pdf text-xl"></i>
+                </div>
+                <p class="text-xs sm:text-sm font-bold text-navy-950">Click to upload PDF document</p>
+                <p class="text-[11px] text-slate-500 mt-1">PDF.js extracts all text pages locally in your browser</p>
+              </div>
+
+              <div id="pdfStatusBanner" class="hidden flex items-center gap-2 text-xs font-semibold text-emerald-800 bg-emerald-50 px-3 py-2.5 rounded-xl border border-emerald-200">
+                <i class="fa-solid fa-file-circle-check text-emerald-600"></i>
+                <span id="pdfStatusText">PDF ready</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary Analyze Action Button -->
+          <div class="pt-2 flex flex-col sm:flex-row items-center gap-3">
+            <button id="analyzeJobBtn" type="button" onclick="runFraudAnalysis()"
+              class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-navy-950 via-royal-800 to-royal-600 hover:from-royal-800 hover:to-royal-500 text-white font-display text-sm sm:text-base font-extrabold shadow-md transition flex items-center justify-center gap-2.5 cursor-pointer">
+              <i class="fa-solid fa-shield-halved text-sky-300"></i>
+              <span>Analyze Job Offer Now</span>
+            </button>
+            <button type="button" onclick="clearDetectorInput()"
+              class="w-full sm:w-auto py-3.5 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition cursor-pointer">
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT: WHITE AI EXPLAINABLE RESULT CARD -->
+        <div class="lg:col-span-6 white-surface-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+          <!-- Empty Initial State -->
+          <div id="resultEmptyState" class="flex-1 flex flex-col items-center justify-center text-center py-10 px-4">
+            <div class="w-16 h-16 rounded-3xl bg-royal-50 text-royal-700 border border-royal-100 flex items-center justify-center mb-4">
+              <i class="fa-solid fa-magnifying-glass-chart text-2xl"></i>
+            </div>
+            <h3 class="font-display text-base sm:text-lg font-extrabold text-navy-950">Ready to Scan Your Job Offer</h3>
+            <p class="text-xs sm:text-sm text-slate-500 max-w-md mt-1.5 leading-relaxed">
+              Click <strong class="text-royal-700">"Analyze Job Offer Now"</strong> on the left to view the Fraud Risk Percentage, plain-English verdict, and highlighted suspicious or trustworthy clues.
+            </p>
+          </div>
+
+          <!-- Active Analysis Result Container -->
+          <div id="resultActiveState" class="hidden space-y-5">
+            <!-- Top Row: Radial Risk Score Gauge + Plain-English Verdict -->
+            <div class="flex flex-col sm:flex-row items-center gap-5 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <!-- Circular Progress Gauge -->
+              <div class="relative w-28 h-28 flex-shrink-0 flex items-center justify-center">
+                <svg class="w-28 h-28 -rotate-90" viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="42" stroke="#E2E8F0" stroke-width="10" fill="none" />
+                  <circle id="gaugeProgressCircle" cx="50" cy="50" r="42" stroke="#E11D48" stroke-width="10"
+                    stroke-linecap="round" fill="none" stroke-dasharray="263.89" stroke-dashoffset="263.89" />
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span id="riskScoreValue" class="font-display text-2xl font-extrabold text-navy-950">88%</span>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Fraud Risk</span>
+                </div>
+              </div>
+
+              <!-- Verdict Summary -->
+              <div class="text-center sm:text-left space-y-1.5 flex-1">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold" id="verdictBadge">
+                  <i class="fa-solid fa-triangle-exclamation"></i>
+                  <span id="verdictBadgeText">HIGH FRAUD RISK</span>
+                </div>
+                <h3 id="verdictHeadline" class="font-display text-base sm:text-lg font-extrabold text-navy-950">
+                  Strong signs of a job scam detected
+                </h3>
+                <p id="verdictSummaryText" class="text-xs text-slate-600 leading-relaxed">
+                  This message asks for upfront payment and uses unverified recruiter channels. Do not send money or share Aadhaar/PAN details.
+                </p>
+              </div>
+            </div>
+
+            <!-- Auto-Extracted Intelligence Tags (Zero Manual Typing!) -->
+            <div class="grid grid-cols-3 gap-2.5 text-xs">
+              <div class="p-2.5 rounded-xl bg-royal-50/70 border border-royal-100">
+                <span class="text-[10px] font-bold uppercase text-slate-500 block">Detected Company</span>
+                <span id="autoCompanyTag" class="font-bold text-navy-950 truncate block mt-0.5">QuickHire Solutions</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-royal-50/70 border border-royal-100">
+                <span class="text-[10px] font-bold uppercase text-slate-500 block">Detected City</span>
+                <span id="autoCityTag" class="font-bold text-navy-950 truncate block mt-0.5">Delhi</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-royal-50/70 border border-royal-100">
+                <span class="text-[10px] font-bold uppercase text-slate-500 block">Scam Category</span>
+                <span id="autoTypeTag" class="font-bold text-navy-950 truncate block mt-0.5">Data Entry Scams</span>
+              </div>
+            </div>
+
+            <!-- Why It Looks Suspicious / Trustworthy (Plain English List) -->
+            <div class="space-y-2">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">
+                Why Did Our AI Give This Score?
+              </h4>
+              <ul id="explanationReasonsList" class="space-y-2 text-xs">
+                <!-- Populated via JS -->
+              </ul>
+            </div>
+
+            <!-- Highlighted Snippet Preview -->
+            <div class="space-y-1.5">
+              <span class="text-[11px] font-bold text-slate-600">Analyzed Text &amp; Highlighted Clues:</span>
+              <div id="highlightedTextPreview"
+                class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 max-h-28 overflow-y-auto leading-relaxed">
+              </div>
+            </div>
+
+            <!-- 1-Click Log to Live Dashboard -->
+            <div class="pt-2 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <span class="text-[11px] text-slate-500">
+                <i class="fa-solid fa-circle-info text-royal-600 mr-1"></i>Help protect other job seekers by adding this report
+              </span>
+              <button id="logToDashboardBtn" type="button" onclick="logCurrentCaseToDashboard()"
+                class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-navy-950 hover:bg-royal-700 text-white text-xs font-bold shadow-xs transition flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-plus-circle text-sky-300"></i>
+                <span>Add Report to Dashboard</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: TECH STACK & PYTHON FLASK ARCHITECTURE (CRISP WHITE CARDS)    -->
+    <!-- ===================================================================== -->
+    <section id="viewStack" class="hidden space-y-6">
+      <div class="white-surface-card rounded-2xl overflow-hidden">
+        <div class="card-header-strip px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-1.5 h-6 rounded-full bg-navy-950"></span>
+            <div>
+              <h2 class="font-display text-lg sm:text-xl font-extrabold text-navy-950">System Architecture &amp; Technology Stack</h2>
+              <p class="text-xs text-slate-500">Frontend + Python Flask + Scikit-learn + TF-IDF + Tesseract OCR + Plotly + SQLite/MySQL</p>
+            </div>
+          </div>
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-royal-50 text-royal-700 border border-royal-200">
+            Full-Stack Architecture
+          </span>
+        </div>
+
+        <div class="p-5 sm:p-6 bg-white space-y-6">
+          <div class="overflow-x-auto rounded-2xl border border-slate-200">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="table-header-royal text-white font-bold uppercase text-xs">
+                <tr>
+                  <th class="py-3 px-4">Component</th>
+                  <th class="py-3 px-4">Technology</th>
+                  <th class="py-3 px-4">Purpose</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-slate-700 bg-white">
+                <tr>
+                  <td class="py-3 px-4 font-bold text-navy-950">Frontend</td>
+                  <td class="py-3 px-4 text-royal-700 font-semibold">HTML, CSS (Tailwind), JavaScript</td>
+                  <td class="py-3 px-4">User interface for multimodal job verification and India fraud analytics</td>
+                </tr>
+                <tr class="bg-slate-50/70">
+                  <td class="py-3 px-4 font-bold text-navy-950">Backend</td>
+                  <td class="py-3 px-4 text-royal-700 font-semibold">Python Flask</td>
+                  <td class="py-3 px-4">Connects frontend requests with ML classification pipeline and OCR module</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-bold text-navy-950">Data Processing</td>
+                  <td class="py-3 px-4 font-semibold">Pandas, NumPy</td>
+                  <td class="py-3 px-4">Clean and preprocess job posting datasets, remove duplicates &amp; normalize text</td>
+                </tr>
+                <tr class="bg-slate-50/70">
+                  <td class="py-3 px-4 font-bold text-navy-950">Machine Learning</td>
+                  <td class="py-3 px-4 font-semibold">Scikit-learn (RF, SVM, LR, LightGBM)</td>
+                  <td class="py-3 px-4">Detect fake job postings and compute calibrated Fraud Risk Percentage</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-bold text-navy-950">NLP</td>
+                  <td class="py-3 px-4 font-semibold">TF-IDF Vectorizer</td>
+                  <td class="py-3 px-4">Analyze job description text, scam keywords &amp; linguistic red-flag patterns</td>
+                </tr>
+                <tr class="bg-slate-50/70">
+                  <td class="py-3 px-4 font-bold text-navy-950">Database</td>
+                  <td class="py-3 px-4 font-semibold">SQLite (default) / MySQL</td>
+                  <td class="py-3 px-4">Store scam case reports, analysed offers, city statistics &amp; monthly trend logs</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-bold text-navy-950">Visualization</td>
+                  <td class="py-3 px-4 font-semibold">Plotly &amp; Vector SVG</td>
+                  <td class="py-3 px-4">Create interactive analytics charts and geospatial India scam maps</td>
+                </tr>
+                <tr class="bg-slate-50/70">
+                  <td class="py-3 px-4 font-bold text-navy-950">OCR</td>
+                  <td class="py-3 px-4 font-semibold">Tesseract / Tesseract.js</td>
+                  <td class="py-3 px-4">Extract text from uploaded WhatsApp, LinkedIn &amp; email screenshots</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Python Flask Backend Code Snippet -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-8 space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs sm:text-sm font-extrabold text-navy-950">
+                  <i class="fa-brands fa-python text-royal-600 mr-1.5"></i>Python Flask Backend (`app.py`, excerpt)
+                </h3>
+                <button onclick="copyCodeBlock('flaskAppCode', 'app.py')"
+                  class="px-3 py-1.5 rounded-xl text-xs font-bold bg-navy-950 hover:bg-royal-700 text-white transition flex items-center gap-1.5 cursor-pointer">
+                  <i class="fa-regular fa-copy"></i> Copy `app.py`
+                </button>
+              </div>
+              <pre id="flaskAppCode" class="bg-navy-950 text-sky-100 p-4 rounded-2xl text-[11px] overflow-x-auto leading-relaxed max-h-72"><code>from flask import Flask, jsonify, request
+from ml import predictor, file_readers
+import services
+
+app = Flask(__name__)
+
+@app.post(&quot;/api/analyze&quot;)
+def api_analyze():
+    text = (request.form.get(&quot;text&quot;) or &quot;&quot;).strip()
+    if (img := request.files.get(&quot;image&quot;)) and img.filename:
+        text += &quot;\n&quot; + file_readers.text_from_image(img)      # Tesseract OCR
+    if (pdf := request.files.get(&quot;pdf&quot;)) and pdf.filename:
+        text += &quot;\n&quot; + file_readers.text_from_pdf(pdf)        # pypdf
+    if len(text.strip()) &lt; 10:
+        return jsonify(error=&quot;Provide a job message, screenshot or PDF&quot;), 400
+
+    # TF-IDF -&gt; classifier probability, blended with the rule engine
+    result = predictor.analyze(text)
+    services.log_analysis(text, result)                        # saved to the database
+    return jsonify(result)
+
+@app.post(&quot;/api/cases&quot;)
+def api_add_case():
+    case_id = services.add_case(request.get_json())
+    return jsonify(id=case_id, dashboard=services.dashboard()), 201
+
+@app.get(&quot;/api/dashboard&quot;)
+def api_dashboard():
+    return jsonify(services.dashboard(request.args.get(&quot;city&quot;)))</code></pre>
+            </div>
+
+            <div class="lg:col-span-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs sm:text-sm font-extrabold text-navy-950">
+                  <i class="fa-solid fa-box-open text-royal-600 mr-1.5"></i>`requirements.txt`
+                </h3>
+                <button onclick="copyCodeBlock('reqTxtCode', 'requirements.txt')"
+                  class="px-3 py-1.5 rounded-xl text-xs font-bold bg-navy-950 hover:bg-royal-700 text-white transition flex items-center gap-1.5 cursor-pointer">
+                  <i class="fa-regular fa-copy"></i> Copy
+                </button>
+              </div>
+              <pre id="reqTxtCode" class="bg-navy-950 text-emerald-300 p-4 rounded-2xl text-xs overflow-x-auto leading-relaxed"><code>Flask&gt;=3.0
+pandas&gt;=2.0
+numpy&gt;=1.26
+scikit-learn&gt;=1.4
+joblib&gt;=1.3
+Pillow&gt;=10.0
+pypdf&gt;=4.0
+pytesseract&gt;=0.3.10</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- CASE INSPECTION MODAL (CRISP WHITE WITH DARK-BLUE HEADER)               -->
+  <!-- ======================================================================= -->
+  <div id="caseDetailModal" class="hidden fixed inset-0 z-50 bg-navy-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full border border-royal-200 shadow-2xl overflow-hidden">
+      <div class="dark-blue-header text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-sky-300">Fraud Case Inspection</span>
+          <h3 id="modalCompanyTitle" class="font-display text-lg font-extrabold">TechSolve Pvt Ltd</h3>
+        </div>
+        <button onclick="closeCaseModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 text-xs sm:text-sm bg-white">
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="text-[10px] font-bold text-slate-400 block">City</span>
+            <span id="modalCity" class="font-bold text-navy-950">Pune</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="text-[10px] font-bold text-slate-400 block">Platform</span>
+            <span id="modalPlatform" class="font-bold text-navy-950">Email</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200">
+            <span class="text-[10px] font-bold text-rose-500 block">Fraud Risk</span>
+            <span id="modalRisk" class="font-extrabold text-rose-700">94%</span>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-royal-50/70 border border-royal-100 space-y-1.5">
+          <p class="font-bold text-navy-950">Why was this flagged as a scam?</p>
+          <p id="modalReasonText" class="text-xs text-slate-700 leading-relaxed">
+            Demanded ₹15,000 refundable laptop &amp; security deposit via UPI prior to onboarding, sent from a free Gmail address rather than an official corporate domain.
+          </p>
+        </div>
+
+        <div class="flex justify-end">
+          <button onclick="closeCaseModal()" class="px-4 py-2 rounded-xl bg-navy-950 hover:bg-royal-700 text-white text-xs font-bold cursor-pointer">
+            Close Details
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION BANNER -->
+  <div id="toastBanner" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-navy-950 text-white px-4 py-3.5 rounded-2xl shadow-2xl border border-sky-400/40 flex items-start gap-3">
+    <div class="w-8 h-8 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center flex-shrink-0 mt-0.5">
+      <i class="fa-solid fa-circle-check"></i>
+    </div>
+    <div>
+      <h4 id="toastTitle" class="text-xs font-extrabold text-sky-300">Success</h4>
+      <p id="toastMessage" class="text-xs text-slate-200 mt-0.5 leading-snug">Report added to dashboard.</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="mt-8 border-t border-royal-200 bg-white py-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p class="font-semibold text-navy-950">
+        <i class="fa-solid fa-shield-halved text-royal-700 mr-1.5"></i>Scam Job Analysis — AI Fraud Detection &amp; India Scam Dashboard
+      </p>
+      <p>Powered by NLP (TF-IDF), Machine Learning, Tesseract OCR &amp; Plotly</p>
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                            -->
+  <!-- ======================================================================= -->
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
